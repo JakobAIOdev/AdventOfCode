@@ -1,0 +1,23 @@
+List<string> lines = new(File.ReadAllLines("Input.txt"));
+
+List<int> leftList = new();
+List<int> rightList = new();
+foreach (string line in lines)
+{
+    string[] splitedLine = line.Split("   ");
+    leftList.Add(Convert.ToInt32(splitedLine[0]));
+    rightList.Add(Convert.ToInt32(splitedLine[1]));
+}
+
+int total = 0;
+for(int i = 0; i < lines.Count; i++)
+{
+    int val = leftList[i];
+    int count = 0;
+    for(int j = 0; j < lines.Count; j++)
+    {
+        if(val == rightList[j]) count +=1;
+    }
+    total += val * count;
+}
+System.Console.WriteLine(total);
