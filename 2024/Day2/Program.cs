@@ -1,6 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-
-string path = "input.txt";
+﻿string path = "input.txt";
 string[] lines = File.ReadAllLines(path);
 
 System.Console.WriteLine($"Safe Reports: {Part1(lines)}");
@@ -24,12 +22,9 @@ int Part1(string[] lines)
             difference[j] += differencePair;
         }
 
-        if(DifferenceInRange(difference))
+        if(CheckSafe2(difference))
         {
-            if(IsConstant(difference)) // 538
-            {
-                isSafe += 1;
-            }
+            isSafe += 1;
             
         }
 
@@ -38,54 +33,31 @@ int Part1(string[] lines)
     return isSafe;
 }
 
-bool DifferenceInRange(int[] difference)
+
+
+bool CheckSafe2(int[] difference)
 {
-    int count = 0;
+    int errorCountRange = 0;
+    int errorPositionRange;
     for(int i = 0; i < difference.Length; i++)
     {
-        if(difference[i] > 0 && difference[i] < 4)
+        if(!(difference[i] > 0 && difference[i] < 4 || difference[i] < 0 && difference[i] > -4))
         {
-            count += 1;
-        }
-        else if(difference[i] < 0 && difference[i] > -4)
-        {
-            count += 1;
+            errorCountRange += 1;
+            errorPositionRange = i;
         }
     }
 
-    if(count == difference.Length)
+    if(errorCountRange < 1)
     {
-        return true;
-    } else return false;
+        bool allPositive = difference.All(x => x > 0);
+        bool allNegative = difference.All(x => x < 0);
+        if(allNegative || allPositive) return true;
+
+
+    }
+
+    return false;
 }
 
-bool IsConstant(int[] difference)
-{
-    int count = 0;
-    if(difference[0] > 0)
-    {
-        for(int i = 0; i < difference.Length; i++)
-        {
-            if(difference[i] > 0)
-            {
-                count +=1;
-            }
-        }
-    }
-    else if (difference[0] < 0)
-    {
-        for(int i = 0; i < difference.Length; i++)
-        {
-            if(difference[i] < 0)
-            {
-                count +=1;
-            }
-        }
-    }
-
-    if(count == difference.Length)
-    {
-        return true;
-    } else return false;
-}
-
+System.Console.WriteLine(Part1(lines));
