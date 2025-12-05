@@ -1,0 +1,24 @@
+bool CheckSafe2(int[] difference)
+{
+    int errorCountRange = 0;
+    int errorPositionRange;
+    for(int i = 0; i < difference.Length; i++)
+    {
+        if(!(difference[i] > 0 && difference[i] < 4 || difference[i] < 0 && difference[i] > -4))
+        {
+            errorCountRange += 1;
+            errorPositionRange = i;
+        }
+    }
+
+    if(errorCountRange < 1)
+    {
+        bool allPositive = difference.All(x => x > 0);
+        bool allNegative = difference.All(x => x < 0);
+        if(allNegative || allPositive) return true;
+
+
+    }
+
+    return false;
+}

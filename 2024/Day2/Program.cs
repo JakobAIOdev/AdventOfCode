@@ -22,12 +22,17 @@ int Part1(string[] lines)
             difference[j] += differencePair;
         }
 
-        if(CheckSafe2(difference))
+        if(CheckSafe(difference))
         {
-            isSafe += 1;
-            
+            System.Console.WriteLine("IsSafe -Step1: " + PrintLine(difference));
+            isSafe ++; 
         }
-
+        else if(Check2(difference))
+        {
+            System.Console.WriteLine("IsSafe -Step2: " + PrintLine(difference));
+            isSafe ++;
+        }
+        
 
     }
     return isSafe;
@@ -35,7 +40,42 @@ int Part1(string[] lines)
 
 
 
-bool CheckSafe2(int[] difference)
+bool Check2(int[] difference)
+{
+    int errorCount = 0;
+    int errorPosition = -1;
+    for(int i = 0; i < difference.Length; i++)
+    {
+        if(!((difference[i] > 0 && difference[i] < 4) || (difference[i] < 0 && difference[i] > -4)))
+        {
+            errorCount += 1;
+            errorPosition = i;
+        }
+    }
+
+    if(errorCount >= 2) return false;
+    else if(errorPosition != -1)
+    {
+        //System.Console.WriteLine(PrintLine(difference) + "error at: " +  errorPosition);
+        List<int> newList = difference.ToList();
+        newList.RemoveAt(errorPosition);
+        bool allPositive = newList.All(x => x > 0);
+        bool allNegative = newList.All(x => x < 0);
+        if(allNegative || allPositive)
+        {
+            //System.Console.WriteLine("success after check: " + PrintList(newList));
+            return true;
+        }
+    }
+
+    
+
+    return false;
+
+} 
+
+
+bool CheckSafe(int[] difference)
 {
     int errorCountRange = 0;
     int errorPositionRange;
@@ -60,4 +100,22 @@ bool CheckSafe2(int[] difference)
     return false;
 }
 
-System.Console.WriteLine(Part1(lines));
+string PrintLine(int[] difference)
+{
+    string output = "";
+    foreach(int element in difference)
+    {
+        output += element + ", ";
+    }
+    return output;
+}
+
+string PrintList(List<int> list)
+{
+    string output = "";
+    foreach(int element in list)
+    {
+        output += element + ", ";
+    }
+    return output;
+}

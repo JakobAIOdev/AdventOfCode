@@ -1,0 +1,347 @@
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+
+string path = "input.txt";
+string[] lines = File.ReadAllLines(path);
+
+System.Console.WriteLine($"Safe Reports: {Part1(lines)}");
+
+
+int Part1(string[] lines)
+{
+    int isSafe = 0;
+    for(int i=0; i < lines.Length; i++)
+    {
+        string line = lines[i];
+        string[] entries = line.Split(' ');
+        int[] difference = new int[entries.Length-1];
+        int differencePair;
+        for(int j=0; j < entries.Length-1; j++)
+        {
+
+            differencePair = Convert.ToInt32(entries[j]) - Convert.ToInt32(entries[j+1]);
+            difference[j] += differencePair;
+        }
+
+        System.Console.WriteLine("--------");
+        System.Console.WriteLine(PrintLine(difference));
+        if(CheckSafe3(difference))
+        {
+            isSafe += 1;
+            System.Console.WriteLine("Is safe!");
+        }
+        else
+        {
+            Console.WriteLine("not safe");
+            System.Console.WriteLine("---------");
+        }
+        
+    }
+    return isSafe;
+}
+
+
+
+bool CheckSafe3(int[] difference)
+{
+    int errorRangeCount = 0;
+    int errorPosition = -1;
+    for(int i = 0; i < difference.Length; i++)
+    {
+        if(!(difference[i] > 0 && difference[i] < 4 || difference[i] < 0 && difference[i] > -4))
+        {
+            errorRangeCount +=1;
+            errorPosition = i;
+        }
+    }
+
+    if(errorRangeCount < 2)
+    {
+        bool allPositive = difference.All(x => x > 0);
+        bool allNegative = difference.All(x => x < 0);
+        if(allNegative || allPositive) return true;
+    }
+
+    else if (errorRangeCount >= 2) return false;
+
+    return PositiveOrNegative(difference, errorPosition);
+
+}
+
+
+bool PositiveOrNegative(int[] difference, int position)
+{
+    List<int> differenceList = difference.ToList();
+    if(position < 0 || position > difference.Length)
+    {
+        return false;
+    }
+    else
+    {
+        differenceList.RemoveAt(position);
+    }
+    bool allPositive = differenceList.All(x => x > 0);
+    bool allNegative = differenceList.All(x => x < 0);
+    if(allNegative || allPositive) return true;
+    else return false;
+}
+
+
+
+
+string PrintLine(int[] difference)
+{
+    string output = "";
+    foreach(int element in difference)
+    {
+        output += element + ", ";
+    }
+    return output;
+}
+
+/*
+bool CheckSafe2(int[] difference)
+{
+    int errorCountRange = 0;
+    int errorPositionRange = -2;
+    for(int i = 0; i < difference.Length; i++)
+    {
+        if(!(difference[i] > 0 && difference[i] < 4 || difference[i] < 0 && difference[i] > -4))
+        {
+            errorCountRange += 1;
+            errorPositionRange = i;
+        }
+    }
+
+    if(errorCountRange < 1)
+    {
+        bool allPositive = difference.All(x => x > 0);
+        bool allNegative = difference.All(x => x < 0);
+        if(allNegative || allPositive) return true;
+    }
+    else if(errorCountRange == 1)
+    {
+        System.Console.WriteLine("------------");
+        System.Console.WriteLine("n or p?");
+        System.Console.WriteLine(PrintLine(difference));
+        int positiveCount = 0;
+        int negativeCount = 0;
+        int errorPositionConstant = -1;
+        int errorPositionConstantCount = 0;
+        for(int i = 0; i < difference.Length; i++)
+        {
+            if(difference[i] > 0) positiveCount +=1;
+            else negativeCount +=1;
+        }
+        if(positiveCount > negativeCount) // positive main
+        {
+            System.Console.WriteLine("positive!");
+            if(negativeCount > 2) return false;
+            else
+            {   System.Console.WriteLine("entered positive!");
+                for(int i = 0; i < difference.Length; i++)
+                {
+                    if(difference[i] <= 0)
+                    {
+                        errorPositionConstant = i;
+                        errorPositionConstantCount += 1;
+                    }
+                    else continue;
+                }
+                if(errorPositionConstantCount > 1) return false;
+                System.Console.WriteLine(PrintLine(difference) + "Error places:");
+                System.Console.WriteLine(errorPositionConstant + " " + errorPositionRange);
+                if(errorPositionConstant == errorPositionRange)
+                {
+                    System.Console.WriteLine("success!");
+                    return true;
+                }
+                else if(errorPositionConstant == -1)
+                {
+                    System.Console.WriteLine("success!");
+                    return true;
+                }
+            }
+        }
+        else if (negativeCount > positiveCount)
+        {
+            System.Console.WriteLine("negative!");
+            if(positiveCount > 2)
+            {
+                System.Console.WriteLine(PrintLine(difference) +  "-> False: 105");
+                return false;
+            }
+            else
+            {   
+                for(int i = 0; i < difference.Length; i++)
+                {
+                    if(difference[i] >= 0)
+                    {
+                        errorPositionConstant = i;
+                        errorPositionConstantCount +=1;                        
+                    }
+                }
+                if(errorPositionConstantCount > 1) return false;
+                System.Console.WriteLine(PrintLine(difference) + "Error places:");
+                System.Console.WriteLine(errorPositionConstant + " " + errorPositionRange);
+                if(errorPositionConstant == errorPositionRange)
+                {
+                    System.Console.WriteLine("Success!");
+                    return true;
+                }
+                else if(errorPositionConstant == -1 )
+                {
+                    System.Console.WriteLine("success!");
+                    return true;
+                }
+            }   
+        }
+        
+    }
+    System.Console.WriteLine(PrintLine(difference) +  "-> False: last step");
+    return false;
+}
+
+
+*/
+
+
+
+
+
+
+/*
+// [1,3,4,5,7,2] bsp difference
+bool CheckSafe(int[] difference)
+{
+    int errorCount = 0;
+    int errorCountRange = 0;
+    int errorPositionRange = -1;
+    int errorPositionConstant = -2;
+    int inRangeCount = 0;
+    int isConstantCount = 0;
+    for(int i = 0; i < difference.Length; i++)
+    {
+        // check if difference is in range [(-3 - 3) without 0]
+        if(difference[i] > 0 && difference[i] < 4 || difference[i] < 0 && difference[i] > -4) 
+        {
+            inRangeCount +=1;
+        }
+        else
+        {
+            errorCount +=1;
+            errorPositionRange = i;
+        }
+        
+    }
+
+    if(errorCount < 2) // else not safe, even with removing one position
+    {
+        if(difference[0] > 0)
+        {
+            for(int i = 0; i < difference.Length; i++)
+            {
+                if(difference[i] > 0)
+                {
+                    isConstantCount +=1;
+                }
+                else
+                {
+                    errorCountRange += 1;
+                    errorPositionConstant = i; 
+                }
+            }
+
+        }
+        else if (difference[0] < 0)
+        {
+            for(int i = 0; i < difference.Length; i++)
+            {
+                if(difference[i] < 0)
+                {
+                    isConstantCount +=1;
+                }
+                else
+                {
+                    errorCountRange += 1;
+                    errorPositionConstant = i; 
+                }
+            }
+        }
+
+        if(isConstantCount == 1)
+        {
+            errorCountRange = difference.Length -1;
+        }
+    }
+    else return false;
+
+    if(errorCountRange < 2 && errorPositionConstant == errorPositionRange)
+    {
+        return true;
+    }
+    else if(errorCount == 0)
+    {
+        return true;
+    }
+    else return false;
+
+}
+
+*/
+
+
+
+
+
+bool DifferenceInRange(int[] difference)
+{
+    int count = 0;
+    for(int i = 0; i < difference.Length; i++)
+    {
+        if(difference[i] > 0 && difference[i] < 4 )
+        {
+            count += 1;
+        }
+        else if(difference[i] < 0 && difference[i] > -4)
+        {
+            count += 1;
+        }
+    }
+
+    if(count == difference.Length)
+    {
+        return true;
+    } else return false;
+}
+
+bool IsConstant(int[] difference)
+{
+    int count = 0;
+    if(difference[0] > 0)
+    {
+        for(int i = 0; i < difference.Length; i++)
+        {
+            if(difference[i] > 0)
+            {
+                count +=1;
+            }
+        }
+    }
+    else if (difference[0] < 0)
+    {
+        for(int i = 0; i < difference.Length; i++)
+        {
+            if(difference[i] < 0)
+            {
+                count +=1;
+            }
+        }
+    }
+
+    if(count == difference.Length)
+    {
+        return true;
+    } else return false;
+}
+
