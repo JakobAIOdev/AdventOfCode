@@ -1,10 +1,33 @@
-lines = File.readlines("input.txt", chomp: true)
-idx = lines.index("")
-ranges = lines[0...idx].map { |line| line.split('-').map(&:to_i) }
-values = lines[(idx + 1)..].map(&:to_i)
+file = File.readlines("input.txt");
 
-count = values.count do |val|
-  ranges.any? { |s, e| val >= s && val <= e }
+def split_file(file)
+  idx = file.index("\n")
+  ranges = file[0...idx]
+  values = file[(idx + 1)..]
+  return values, ranges
 end
 
-puts count
+def check_values(values, ranges)
+  total = 0;
+  values.each do |v|
+    ranges.each do |r|
+      idx = r.index("-")
+      range_start = r[0...idx].to_i
+      range_end = r[(idx + 1)..].to_i
+      if (range_start..range_end) === v.to_i
+        total += 1
+        break
+      end
+    end
+  end
+  total
+end
+
+def check_fresh(file)
+  file_split = split_file(file);
+  puts file_split
+  total = check_values(file_split[0], file_split[1])
+  puts total
+end
+
+check_fresh(file)
