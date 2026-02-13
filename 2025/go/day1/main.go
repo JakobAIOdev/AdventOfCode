@@ -10,16 +10,12 @@ import (
 )
 
 func main() {
-	start := time.Now()
 	partOne()
-	fmt.Println("Duration: ", time.Since(start))
+	partTwo()
 }
 
 func partOne() {
-
-	const LEFT = 'L'
-	const RIGHT = 'R'
-
+	start := time.Now()
 	pointsAtZero := 0
 	position := 50
 
@@ -33,9 +29,9 @@ func partOne() {
 			return
 		}
 
-		if line[0] == LEFT {
+		if line[0] == 'L' {
 			position = ((position-num)%100 + 100) % 100
-		} else if line[0] == RIGHT {
+		} else if line[0] == 'R' {
 			position = (position + num) % 100
 		}
 
@@ -44,8 +40,50 @@ func partOne() {
 		}
 	}
 
-	fmt.Println("Password: ", pointsAtZero)
+	fmt.Println("Part One Password: ", pointsAtZero)
+	fmt.Println("Duration PartOne: ", time.Since(start))
+}
 
+func partTwo() {
+	start := time.Now()
+	pointsAtZero := 0
+	position := 50
+
+	lines := readInput("./day1/input.txt")
+	for _, line := range lines {
+		numStr := line[1:]
+		num, err := strconv.Atoi(numStr)
+		if err != nil {
+			log.Fatalf("Failed to parse number: %s", err)
+			return
+		}
+
+		if line[0] == 'L' {
+			wasZero := position == 0
+			position -= num
+
+			landedOnZero := position%100 == 0
+			if landedOnZero {
+				pointsAtZero++
+			}
+
+			for position < 0 {
+				position += 100
+				pointsAtZero++
+			}
+
+			if wasZero {
+				pointsAtZero--
+			}
+		} else if line[0] == 'R' {
+			position += num
+			pointsAtZero += position / 100
+			position %= 100
+		}
+
+	}
+	fmt.Println("Part Two Password: ", pointsAtZero)
+	fmt.Println("Duration PartTwo: ", time.Since(start))
 }
 
 func readInput(path string) []string {
