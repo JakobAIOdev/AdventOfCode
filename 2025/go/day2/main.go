@@ -7,7 +7,6 @@ import (
 	"os"
 	"strconv"
 	"strings"
-	"time"
 )
 
 func main() {
@@ -16,9 +15,8 @@ func main() {
 		log.Fatal("Error Reading file")
 	}
 
-	start := time.Now()
 	fmt.Println("Part 1:", partOne(ranges))
-	fmt.Println("Duration Part One: ", time.Since(start))
+	fmt.Println("Part 2:", partTwo(ranges))
 }
 
 func parseInput(path string) ([]string, error) {
@@ -31,26 +29,18 @@ func parseInput(path string) ([]string, error) {
 	var ranges []string
 	scanner := bufio.NewScanner(content)
 
-	for scanner.Scan() {
+	if scanner.Scan() {
 		line := scanner.Text()
 		ranges = strings.Split(line, ",")
-		break
 	}
 
 	return ranges, scanner.Err()
 }
 
 func partOne(ranges []string) int {
-	return processRanges(ranges)
-}
-
-func processRanges(ranges []string) int {
 	total := 0
 	for _, r := range ranges {
 		singleRange := strings.Split(r, "-")
-		if len(singleRange) != 2 {
-			continue
-		}
 
 		start, _ := strconv.Atoi(singleRange[0])
 		end, _ := strconv.Atoi(singleRange[1])
@@ -62,18 +52,57 @@ func processRanges(ranges []string) int {
 	return total
 }
 
+func partTwo(ranges []string) int {
+	total := 0
+	for _, r := range ranges {
+		singleRange := strings.Split(r, "-")
+
+		start, _ := strconv.Atoi(singleRange[0])
+		end, _ := strconv.Atoi(singleRange[1])
+
+		for i := start; i <= end; i++ {
+			total += isValidIDPart2(i)
+		}
+	}
+	return total
+}
+
 func isValidID(id int) int {
 	numStr := strconv.Itoa(id)
 	if len(numStr)%2 != 0 || len(numStr) <= 1 {
 		return 0
 	}
-
 	mid := len(numStr) / 2
 	first, _ := strconv.Atoi(numStr[:mid])
 	second, _ := strconv.Atoi(numStr[mid:])
-
 	if first == second {
 		return id
 	}
 	return 0
+}
+
+func isValidIDPart2(id int) int {
+	if repeatedBlock(id) {
+		return id
+	}
+	return 0
+}
+
+func repeatedBlock(id int) bool {
+	numStr := strconv.Itoa(id)
+	length := len(numStr)
+
+	for blockSize := 1; blockSize <= length/2; blockSize++ {
+		if length%blockSize == 0 {
+			repeats := length / blockSize
+
+			if repeats >= 2 {
+				block := numStr[:blockSize]
+				if strings.Repeat(block, repeats) == numStr {
+					return true
+				}
+			}
+		}
+	}
+	return false
 }
