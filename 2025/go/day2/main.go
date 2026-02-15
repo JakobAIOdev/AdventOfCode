@@ -7,15 +7,18 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"time"
 )
 
 func main() {
-	partOneRanges, err := parseInput("./day2/input.txt")
+	ranges, err := parseInput("./day2/input.txt")
 	if err != nil {
 		log.Fatal("Error Reading file")
 	}
 
-	fmt.Println(partOne(partOneRanges))
+	start := time.Now()
+	fmt.Println("Part 1:", partOne(ranges))
+	fmt.Println("Duration Part One: ", time.Since(start))
 }
 
 func parseInput(path string) ([]string, error) {
@@ -23,44 +26,37 @@ func parseInput(path string) ([]string, error) {
 	if err != nil {
 		return nil, fmt.Errorf("could not read file", err)
 	}
-
 	defer content.Close()
-	var ranges []string
 
+	var ranges []string
 	scanner := bufio.NewScanner(content)
-	if scanner.Scan() {
+
+	for scanner.Scan() {
 		line := scanner.Text()
 		ranges = strings.Split(line, ",")
+		break
 	}
 
-	if err := scanner.Err(); err != nil {
-		return nil, fmt.Errorf("could not read line", err)
-	}
-
-	return ranges, nil
+	return ranges, scanner.Err()
 }
 
 func partOne(ranges []string) int {
+	return processRanges(ranges)
+}
+
+func processRanges(ranges []string) int {
 	total := 0
 	for _, r := range ranges {
 		singleRange := strings.Split(r, "-")
-
-		start, err := strconv.Atoi(singleRange[0])
-		if err != nil {
-			fmt.Println("Parse error:", err)
+		if len(singleRange) != 2 {
 			continue
 		}
 
-		end, err := strconv.Atoi(singleRange[1])
-		if err != nil {
-			fmt.Println("Parse error:", err)
-			continue
-		}
+		start, _ := strconv.Atoi(singleRange[0])
+		end, _ := strconv.Atoi(singleRange[1])
 
 		for i := start; i <= end; i++ {
-			// fmt.Println(i)
 			total += isValidID(i)
-
 		}
 	}
 	return total
@@ -68,7 +64,6 @@ func partOne(ranges []string) int {
 
 func isValidID(id int) int {
 	numStr := strconv.Itoa(id)
-
 	if len(numStr)%2 != 0 || len(numStr) <= 1 {
 		return 0
 	}
