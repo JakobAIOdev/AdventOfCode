@@ -16,9 +16,10 @@ func main() {
 	counts := countOccurrences(numbers)
 	keys := sortByFrequency(counts)
 
-	result := keys[0] * keys[1] * keys[2]
+	n := len(keys)
 
-	fmt.Println(result)
+	fmt.Println("PartOne result:", keys[0]*keys[1]*keys[2])
+	fmt.Println("PartTwo result:", keys[n-1]*keys[n-2]*keys[n-3])
 }
 
 func readInput(path string) []int {
