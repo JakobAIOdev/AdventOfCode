@@ -2,68 +2,62 @@ package main
 
 import (
 	"bufio"
+	"cmp"
 	"fmt"
 	"log"
+	"maps"
 	"os"
-	"sort"
+	"slices"
 	"strconv"
 )
 
 func main() {
-	lines := readInput("input.txt")
-	dict := uniqueValue(lines)
+	numbers := readInput("input.txt")
+	counts := countOccurrences(numbers)
+	keys := sortByFrequency(counts)
 
-	keys := make([]int, 0, len(dict))
+	result := keys[0] * keys[1] * keys[2]
 
-	for k := range dict {
-		keys = append(keys, k)
-	}
-
-	sort.Slice(keys, func(i, j int) bool {
-		return dict[keys[i]] > dict[keys[j]]
-	})
-
-	output := keys[0] * keys[1] * keys[2]
-
-	for _, k := range keys {
-		fmt.Println(k, dict[k])
-	}
-
-	fmt.Println(output)
+	fmt.Println(result)
 }
 
 func readInput(path string) []int {
 	file, err := os.Open(path)
 	if err != nil {
-		log.Fatalf("failed to open file: %s", err)
+		log.Fatal(err)
 	}
-
 	defer file.Close()
 
+	var numbers []int
 	scanner := bufio.NewScanner(file)
-	var lines []int
+
 	for scanner.Scan() {
-		parsedInt, err := strconv.Atoi(scanner.Text())
+		num, err := strconv.Atoi(scanner.Text())
 		if err != nil {
-			log.Fatalf("line is not an Int: %s", err)
+			log.Fatal(err)
 		}
 
-		lines = append(lines, parsedInt)
+		numbers = append(numbers, num)
 	}
 
 	if err := scanner.Err(); err != nil {
 		log.Fatal(err)
 	}
 
-	return lines
-
+	return numbers
 }
 
-func uniqueValue(arr []int) map[int]int {
-	dict := make(map[int]int)
+func countOccurrences(arr []int) map[int]int {
+	occurrences := make(map[int]int)
 	for _, num := range arr {
-		dict[num] = dict[num] + 1
+		occurrences[num]++
 	}
 
-	return dict
+	return occurrences
+}
+
+func sortByFrequency(freq map[int]int) []int {
+	return slices.SortedFunc(maps.Keys(freq), func(a, b int) int {
+		return cmp.Compare(freq[b], freq[a])
+	})
 }
