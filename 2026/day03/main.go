@@ -27,6 +27,6 @@ func run() error {
 	}
 
 	fmt.Println("Part 1:", part1(input))
-	//fmt.Println("Part 2:", part2(input))
+	fmt.Println("Part 2:", part2(input))
 	return nil
 }
