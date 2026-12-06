@@ -15,17 +15,17 @@
 
 ## 🗓️ The seasons
 
-| Year | Languages | Days with code | Coverage |
-| :--- | :--- | :---: | :--- |
-| **[2026 →](2026/)** | [![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square)](2026/) | **1 / 12** | ![8.3 percent](https://img.shields.io/badge/coverage-8.3%25-15803d?style=flat-square) |
-| [2025](2025/) | [![Ruby](https://img.shields.io/badge/Ruby-CC342D?style=flat-square)](2025/ruby/) [![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square)](2025/go/) | **9 / 12** | ![75 percent](https://img.shields.io/badge/coverage-75%25-15803d?style=flat-square) |
-| [2024](2024/) | [![C sharp](https://img.shields.io/badge/C%23-512BD4?style=flat-square)](2024/) | **3 / 25** | ![12 percent](https://img.shields.io/badge/coverage-12%25-d97706?style=flat-square) |
-| [2023](2023/) | [![C sharp](https://img.shields.io/badge/C%23-512BD4?style=flat-square)](2023/) | **1 / 25** | ![4 percent](https://img.shields.io/badge/coverage-4%25-d97706?style=flat-square) |
+| Year                | Languages                                                                                                                                                     | Days with code | Coverage                                                                            |
+| :------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------: | :---------------------------------------------------------------------------------- |
+| **[2026 →](2026/)** | [![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square)](2026/)                                                                                      |   **4 / 12**   | ![33.3 percent](https://img.shields.io/badge/coverage-33.3%25-15803d?style=flat-square) |
+| [2025](2025/)       | [![Ruby](https://img.shields.io/badge/Ruby-CC342D?style=flat-square)](2025/ruby/) [![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square)](2025/go/) |   **9 / 12**   | ![75 percent](https://img.shields.io/badge/coverage-75%25-15803d?style=flat-square) |
+| [2024](2024/)       | [![C sharp](https://img.shields.io/badge/C%23-512BD4?style=flat-square)](2024/)                                                                               |   **3 / 25**   | ![12 percent](https://img.shields.io/badge/coverage-12%25-d97706?style=flat-square) |
+| [2023](2023/)       | [![C sharp](https://img.shields.io/badge/C%23-512BD4?style=flat-square)](2023/)                                                                               |   **1 / 25**   | ![4 percent](https://img.shields.io/badge/coverage-4%25-d97706?style=flat-square)   |
 
 Coverage counts unique days with solution code. A day can contain one or both
 parts; implementations in multiple languages count as one day. Templates are
 excluded. Percentages use each year's calendar size: **25 days in 2023–2024** and
-**12 days in 2025–2026**. This is a repository snapshot as of **December 1, 2026**;
+**12 days in 2025–2026**. This is a repository snapshot as of **December 6, 2026**;
 update the table as new solutions are added.
 
 Calendar sizes: [2023](https://adventofcode.com/2023),
@@ -49,15 +49,15 @@ make run DAY=2
 make bench DAY=2
 ```
 
-| Command | What it does |
-| :--- | :--- |
-| `make new DAY=2` | Create `2026/day02` from the empty template |
-| `make example DAY=2` | Run both parts with the example input |
-| `make run DAY=2` | Run both parts with your puzzle input |
-| `make bench DAY=2` | Measure runtime and allocations for both parts |
-| `make fmt` | Format the Go code for 2026 |
-| `make vet` | Run Go's static checks for 2026 |
-| `make` | Show the command overview |
+| Command              | What it does                                   |
+| :------------------- | :--------------------------------------------- |
+| `make new DAY=2`     | Create `2026/day02` from the empty template    |
+| `make example DAY=2` | Run both parts with the example input          |
+| `make run DAY=2`     | Run both parts with your puzzle input          |
+| `make bench DAY=2`   | Measure runtime and allocations for both parts |
+| `make fmt`           | Format the Go code for 2026                    |
+| `make vet`           | Run Go's static checks for 2026                |
+| `make`               | Show the command overview                      |
 
 New-day setup preserves existing folders. `DAY=2` and `DAY=02` both select `day02`.
 You need Go **1.27.4 or newer** and Make.
